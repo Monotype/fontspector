@@ -11,6 +11,12 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-tags: true
+      # Monotype/fontspector is a fork with no release tags; cocogitto needs fontspector-v* tags.
+      - name: Fetch upstream release tags
+        run: |
+          git remote add upstream https://github.com/fonttools/fontspector.git 2>/dev/null || true
+          git fetch upstream 'refs/tags/fontspector-v*:refs/tags/fontspector-v*' --force
       - name: Conventional commit check
         uses: cocogitto/cocogitto-action@v4
         with:
